@@ -119,7 +119,7 @@ main{padding-bottom:120px}
 <section class="pn" data-p="ov" role="tabpanel"><div class="hero"><div class="card next"><h2>المحاضرة الإلزامية القادمة</h2><div id="nx"></div></div><div class="card"><h2>تقدّم الفصل</h2><div id="pg"></div></div></div><section class="stats" id="st"></section><div class="two"><div class="card fold" data-k="al"><h3 class="fh" role="button" tabindex="0" aria-expanded="true">حالة الجدول<i class="cv"></i></h3><div class="cb"><div class="ci"><div id="al"></div></div></div></div><div class="card fold" data-k="tl"><h3 class="fh" role="button" tabindex="0" aria-expanded="true">التقويم الأكاديمي<i class="cv"></i></h3><div class="cb"><div class="ci"><div class="tl" id="tl"></div></div></div></div></div></section>
 <section class="pn" data-p="sc" role="tabpanel"><div class="card fold" data-k="sc"><h3 class="fh" role="button" tabindex="0" aria-expanded="true">الجدول الأسبوعي<i class="cv"></i></h3><div class="cb"><div class="ci"><div class="tb"><input class="in" type="search" id="q" placeholder="بحث عن مادة أو مدرّس أو قاعة…" aria-label="بحث"><select class="in" id="fd" aria-label="اليوم"><option value="0">كل الأيام</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option></select><select class="in" id="fs" aria-label="الحالة"><option value="">الكل</option><option value="m">إلزامي فقط</option><option value="e">معفى فقط</option></select></div>
     <div id="sc"></div><p class="sub">اضغط على شارة «إلزامي / معفى» لتغيير الحالة، وسيُعاد حساب التعارضات والساعات فوراً.</p></div></div></div></section>
-<section class="pn" data-p="at" role="tabpanel"><div class="card fold" data-k="at"><h3 class="fh" role="button" tabindex="0" aria-expanded="true">سجل الغياب<i class="cv"></i></h3><div class="cb"><div class="ci"><div class="att" id="at"></div><p class="sub">حد الغياب الافتراضي 4 حصص من 13 (تقدير، عدّله حسب لائحة جامعتك).</p></div></div></div></section>
+<section class="pn" data-p="at" role="tabpanel"><div class="card fold" data-k="at"><h3 class="fh" role="button" tabindex="0" aria-expanded="true">سجل الغياب<i class="cv"></i></h3><div class="cb"><div class="ci"><div class="att" id="at"></div><p class="sub">الحدود من السيلابس: ISL 341 = 5 (حضور 60%)، IEF 411 = 3 (حضور 70%)، ISL 201 = 4 (12 ساعة)، والباقي 4 تقديراً.</p></div></div></div></section>
 <section class="pn" data-p="gr" role="tabpanel"><div class="card fold" data-k="gr"><h3 class="fh" role="button" tabindex="0" aria-expanded="true">حاسبة المعدل<i class="cv"></i></h3><div class="cb"><div class="ci"><div class="sum"><label>المعدل المستهدف <input class="in" id="tg" type="number" inputmode="decimal" min="0" max="100" style="width:72px"></label><span>الحالي: <b id="go">—</b></span><span>تقدير 4.0: <b id="gp">—</b></span><button class="btn g" id="rs" type="button">إعادة ضبط</button></div>
     <div class="cal" id="cl"></div><p class="sub">التقدير تقريبي (سلم AA–FF شائع)، ويعامل المواد بأوزان متساوية. المعدل الحالي = ما تحقق ÷ ما تم تقييمه فقط.</p></div></div></div></section>
 <section class="pn" data-p="tk" role="tabpanel"><div class="card fold" data-k="tk"><h3 class="fh" role="button" tabindex="0" aria-expanded="true">مهام وتسليمات<i class="cv"></i></h3><div class="cb"><div class="ci"><div class="tr"><input class="in" id="tt" placeholder="مهمة جديدة…" aria-label="مهمة"><input class="in" id="td" type="date" aria-label="الموعد"><button class="btn" id="ta" type="button">أضف</button></div><div id="tk"></div></div></div></div></section>
@@ -134,14 +134,14 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&"
 const DN=["","الإثنين","الثلاثاء","الأربعاء","الخميس"],TR=["","Pazartesi","Salı","Çarşamba","Perşembe"],RR=["","MO","TU","WE","TH"];
 const ND=[["نصفي",40,""],["نهائي",60,""]];
 const COURSES=[
-["utf331","UTF 331 — Lojistik","Haşmet GÖKIRMAK","Eğitim Bilimleri EG001",1,"09:30","12:30",0,[["نصفي",25,""],["نهائي",40,""],["مشروع",15,""],["مشاركة",10,""],["كويز",10,""]]],
-["isl201","ISL 201 — Finansal Muhasebe I","Rümeysa BİLGİN","Diller Okulu DL106",1,"12:30","15:30",1,ND],
-["ikt401","IKT 401 — Türkiye Ekonomisi","Eren YILDIRIM","Merkezi Derslikler MD220",1,"13:30","16:30",0,ND],
+["utf331","UTF 331 — Lojistik","Haşmet GÖKIRMAK","Eğitim Bilimleri EG001",1,"09:30","12:30",0,[["نصفي",25,""],["نهائي",40,""],["مشروع: التقرير",7,""],["مشروع: العرض",5,""],["تقييم الزملاء",3,""],["مشاركة",10,""],["كويزات",10,""]]],
+["isl201","ISL 201 — Finansal Muhasebe I","Rümeysa BİLGİN","Diller Okulu DL106",1,"12:30","15:30",1,[["نصفي",40,""],["نهائي",50,""],["واجبات",10,""]]],
+["ikt401","IKT 401 — Türkiye Ekonomisi","Eren YILDIRIM","Merkezi Derslikler MD220",1,"13:30","16:30",0,[["مشاركة",10,""],["نصفي",35,""],["نهائي",55,""]]],
 ["huk354","HUK 354 — Borçlar Hukukuna Giriş","Barış KAYA","Eğitim Bilimleri EG002 (Amfi)",2,"09:30","12:30",0,ND],
-["utf301","UTF 301 — Uluslararası Ticaret","Haşmet GÖKIRMAK","Merkezi Derslikler MD026",2,"12:30","15:30",0,[["مشروع فصلي",20,""],["عرض كتاب",10,""],["نهائي",70,""]]],
-["ief333","IEF 333 — Uluslararası İslami Finansal Kurumlar","Abdelkader CHACHI","Diller Okulu DL120",2,"14:30","17:30",1,ND],
-["isl341","ISL 341 — İş Ahlakı","Ömer GİZLİER","Merkezi Derslikler MD016",3,"09:30","12:30",0,ND],
-["ief411","IEF 411 — İslami Mikro Finans ve Kobiler","Abdulrahman MİGDAD","Eğitim Bilimleri EG114",3,"12:30","15:30",0,ND],
+["utf301","UTF 301 — Uluslararası Ticaret","Haşmet GÖKIRMAK","Merkezi Derslikler MD026",2,"12:30","15:30",0,[["نصفي",20,""],["كويزات",10,""],["نهائي",30,""],["مشاركة",10,""],["عرض فصل الكتاب",10,""],["مشروع: Policy Memo",12,""],["مشروع: العرض",8,""]]],
+["ief333","IEF 333 — Uluslararası İslami Finansal Kurumlar","Abdelkader CHACHI","Diller Okulu DL120",2,"14:30","17:30",1,[["كويز",20,""],["نصفي",30,""],["نهائي",50,""]]],
+["isl341","ISL 341 — İş Ahlakı","Ömer GİZLİER","Merkezi Derslikler MD016",3,"09:30","12:30",0,[["نصفي",25,""],["عرض الحالة (Apple)",25,""],["نهائي",50,""]]],
+["ief411","IEF 411 — İslami Mikro Finans ve Kobiler","Abdulrahman MİGDAD","Eğitim Bilimleri EG114",3,"12:30","15:30",0,[["مشاركة وحضور",20,""],["نصفي",30,""],["نهائي",50,""]]],
 ["utf499","UTF 499 — Staj ve Mesleki Deneyim","Turan EROL","Eğitim Bilimleri EG115",4,"17:30","20:30",1,[["تقييم التدريب",100,""]]]
 ].map(a=>({id:a[0],name:a[1],prof:a[2],room:"Halkalı — "+a[3],day:a[4],s:a[5],e:a[6],ex:!!a[7],items:a[8].map(x=>x.slice())}));
 const MS=[["بدء التسجيل وموافقات المرشد","2026-09-07","2026-09-13","07–13 سبتمبر"],["بدء الفصل / الإضافة والحذف","2026-09-14","2026-09-18","14–18 سبتمبر"],["عطلة يوم الجمهورية","2026-10-28","2026-10-29","28 أكتوبر (من 13:00) – 29 أكتوبر","h"],["الامتحانات النصفية","2026-10-31","2026-11-07","31 أكتوبر – 7 نوفمبر"],["آخر موعد للانسحاب من مادة","2026-11-20","2026-11-20","20 نوفمبر"],["نهاية المحاضرات","2026-12-18","2026-12-18","18 ديسمبر"],["الامتحانات النهائية","2026-12-19","2026-12-31","19–31 ديسمبر"],["عطلة رأس السنة","2027-01-01","2027-01-01","1 يناير 2027","h"],["إعلان النتائج النهائية","2027-01-07","2027-01-07","7 يناير 2027"]];
@@ -150,7 +150,12 @@ const START=new Date(2026,8,14),END=new Date(2026,11,18,23,59),KEY="taher-board-
 let S={ex:{},att:{},lim:{},cal:{},tasks:[],tg:70,th:"",fold:{},tab:"ov"};
 try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==="object")S=Object.assign(S,r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-COURSES.forEach(c=>{if(c.id in S.ex)c.ex=!!S.ex[c.id];if(Array.isArray(S.cal[c.id]))c.items=S.cal[c.id]});
+/* v3: أوزان من السيلابس — تُستبدل القديمة فقط إن لم تُدخل فيها درجات */
+COURSES.forEach(c=>{if(c.id in S.ex)c.ex=!!S.ex[c.id];const g=S.cal[c.id];if(Array.isArray(g)){if(S.cv===3||g.some(i=>i[2]!==""))c.items=g;else delete S.cal[c.id]}});
+if(S.cv!==3){S.cv=3;S.lim=Object.assign({isl341:5,ief411:3,isl201:4},S.lim);
+ [["UTF 331 — عرض مشروع سلاسل إمداد الرعاية الصحية (المجموعة 10، 15 د + أسئلة)","2026-12-14"],["UTF 331 — تسليم تقرير المشروع 10–12 صفحة (قبل النهائي بأسبوع)","2026-12-14"],["UTF 301 — تسليم Policy Memo (10–12 صفحة)","2026-12-15"],["UTF 301 — عرض مشروع الفصل (10–12 د)","2026-12-15"],["IEF 411 — Startup Pitch شرعي للسوق التركي (5 د) — تأكد من الموعد","2026-12-09"],["UTF 499 — ملف التدريب: تقارير أسبوعية + تقرير الشركة + الأسئلة + نقد كتاب + استمارة تقييم الشركة",""]].forEach(([t,d])=>{if(!S.tasks.some(x=>x.t===t))S.tasks.push({t,d,done:false})});
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const NT={utf331:"عرض المجموعة 10 يوم 14.12 · التقرير قبل الامتحان النهائي بأسبوع",isl201:"الواجبات بخط اليد وتُسلَّم أول المحاضرة التالية، والتأخير = صفر · أكثر من 12 ساعة غياب = حرمان (DZ)",ikt401:"مراجعة Blooket للنهائي 14.12 · ممنوع AI بالامتحانات",huk354:"السيلابس لا يذكر النسب — الأوزان تقديرية",utf301:"Policy Memo يُسلَّم 15.12 · عرض المشروع الأسبوع 14 · عرض فصل الكتاب (ص 140–154) قُدّم 25.11",ief333:"الكويز والنصفي تمّا · النهائي في يناير (لم يُحدَّد)",isl341:"حضور ≥ 60% · عرض Apple قُدّم 25.11",ief411:"حضور ≥ 70% · التأخير يخصم 10% ثم 5% يومياً · عروض الطلاب الأسبوع 13–14",utf499:"لا امتحانات · 10 أيام تدريب على الأقل · 4 واجبات + استمارتا القبول والتقييم"};
 const toast=m=>{const t=$("#ts");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2200)};
 /* ---- time helpers ---- */
 const p2=n=>String(n).padStart(2,"0"),ymd=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());
@@ -186,8 +191,8 @@ function sched(){const q=$("#q").value.toLowerCase().trim(),fd=+$("#fd").value,f
 /* ---- attendance ---- */
 function attend(){$("#at").innerHTML=COURSES.filter(c=>!c.ex).map(c=>{const a=S.att[c.id]||0,l=S.lim[c.id]||4,k=a>l?"d":a>=l-1?"w2":"";return`<div class="ar"><span class="n">${esc(c.name.split(" — ")[0])}</span><button class="sq" data-a="${c.id}:-1" type="button" aria-label="أنقص">−</button><em class="${k}">${a} / ${l}</em><button class="sq" data-a="${c.id}:1" type="button" aria-label="زد غياب">+</button></div>`}).join("")}
 /* ---- calculator ---- */
-function calc(c){let w=0,e=0,gw=0;c.items.forEach(i=>{const x=+i[1]||0;w+=x;if(i[2]!==""&&!isNaN(+i[2])){e+=+i[2]*x/100;gw+=x}});const fi=c.items.findIndex(i=>/نهائي/.test(i[0])&&i[2]===""),f=fi>=0?c.items[fi][1]/100:0;let need="";if(f>0){const n=(S.tg-e)/f;need=n<=0?"مضمون ✓":n>100?"غير ممكن ("+n.toFixed(0)+")":n.toFixed(1)}return{w,e,gw,pc:gw?e/gw*100:null,need}}
-function cal(){$("#cl").innerHTML=COURSES.map((c,ci)=>`<div class="cc ${c.ex?"ex":""} ${S.fold["c_"+c.id]?"shut":""}" data-c="${ci}"><div class="ch"><span class="cf" data-f="${c.id}" role="button" tabindex="0" style="cursor:pointer">▾ ${esc(c.name)}</span><button class="btn g" style="padding:4px 10px;min-height:0" data-ad="${ci}" type="button">+ تقييم</button></div><div class="lb"><span>التقييم</span><span>النسبة %</span><span>الدرجة</span><span></span></div>`+c.items.map((i,ii)=>`<div class="ir"><input value="${esc(i[0])}" data-i="${ci},${ii},0" aria-label="اسم"><input class="n" inputmode="decimal" value="${esc(i[1])}" data-i="${ci},${ii},1" aria-label="النسبة"><input class="n" inputmode="decimal" placeholder="—" value="${esc(i[2])}" data-i="${ci},${ii},2" aria-label="الدرجة"><button data-r="${ci},${ii}" type="button" aria-label="حذف">✕</button></div>`).join("")+`<div class="ft"><div><span>مجموع النسب</span><b class="tw"></b></div><div><span>المتحقق</span><b class="te"></b></div><div><span>نسبة النجاح فيما قُيّم</span><b class="tp"></b></div><div><span>المطلوب في النهائي للهدف</span><b class="ne"></b></div></div></div>`).join("");upd()}
+function calc(c){let w=0,e=0,gw=0;c.items.forEach(i=>{const x=+i[1]||0;w+=x;if(i[2]!==""&&!isNaN(+i[2])){e+=+i[2]*x/100;gw+=x}});const fi=c.items.findIndex(i=>/نهائي|final|期末/i.test(i[0])&&i[2]===""),f=fi>=0?c.items[fi][1]/100:0;let need="";if(f>0){const n=(S.tg-e)/f;need=n<=0?"مضمون ✓":n>100?"غير ممكن ("+n.toFixed(0)+")":n.toFixed(1)}return{w,e,gw,pc:gw?e/gw*100:null,need}}
+function cal(){$("#cl").innerHTML=COURSES.map((c,ci)=>`<div class="cc ${c.ex?"ex":""} ${S.fold["c_"+c.id]?"shut":""}" data-c="${ci}"><div class="ch"><span class="cf" data-f="${c.id}" role="button" tabindex="0" style="cursor:pointer">▾ ${esc(c.name)}</span><button class="btn g" style="padding:4px 10px;min-height:0" data-ad="${ci}" type="button">+ تقييم</button></div>${NT[c.id]?`<div class="sub" style="margin:-4px 0 10px">${NT[c.id]}</div>`:""}<div class="lb"><span>التقييم</span><span>النسبة %</span><span>الدرجة</span><span></span></div>`+c.items.map((i,ii)=>`<div class="ir"><input value="${esc(i[0])}" data-i="${ci},${ii},0" aria-label="اسم"><input class="n" inputmode="decimal" value="${esc(i[1])}" data-i="${ci},${ii},1" aria-label="النسبة"><input class="n" inputmode="decimal" placeholder="—" value="${esc(i[2])}" data-i="${ci},${ii},2" aria-label="الدرجة"><button data-r="${ci},${ii}" type="button" aria-label="حذف">✕</button></div>`).join("")+`<div class="ft"><div><span>مجموع النسب</span><b class="tw"></b></div><div><span>المتحقق</span><b class="te"></b></div><div><span>نسبة النجاح فيما قُيّم</span><b class="tp"></b></div><div><span>المطلوب في النهائي للهدف</span><b class="ne"></b></div></div></div>`).join("");upd()}
 function upd(){let s=0,n=0;document.querySelectorAll(".cc").forEach(el=>{const c=COURSES[+el.dataset.c],r=calc(c);el.querySelector(".tw").textContent=r.w+"%";el.querySelector(".tw").style.color=r.w===100?"var(--ok)":"var(--wr)";el.querySelector(".te").textContent=r.e.toFixed(1)+" / "+r.gw+"";el.querySelector(".tp").textContent=r.pc==null?"—":r.pc.toFixed(1)+"%";el.querySelector(".ne").textContent=r.need||"—";if(r.pc!=null){s+=r.pc;n++}});
  $("#go").textContent=n?(s/n).toFixed(1)+"%":"—";const p=n?s/n:null;$("#gp").textContent=p==null?"—":(p>=90?"AA 4.0":p>=85?"BA 3.5":p>=80?"BB 3.0":p>=75?"CB 2.5":p>=70?"CC 2.0":p>=60?"DC 1.5":p>=50?"DD 1.0":"FF 0")}
 /* ---- tasks ---- */
@@ -549,6 +554,373 @@ function widget(){const now=new Date(),cl=[];
  const code=TPL.replace("__DATA__",JSON.stringify(D));
  navigator.clipboard.writeText(code).then(()=>toast("نُسخ سكربت الودجت — الصقه في تطبيق Scriptable")).catch(()=>{$("#sx").value=code;$("#sh").classList.add("on");toast("انسخ النص يدوياً")})}
 const b=document.createElement("button");b.className="btn g";b.type="button";b.textContent="🧩 ودجت آيفون";b.addEventListener("click",widget);(document.querySelector("#pmp")||document.querySelector(".acts")).appendChild(b);
+});
+</script>
+
+<!-- 🌐 طبقة اللغات -->
+<style>
+.lgb{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.lgb>button{border:1px solid var(--line);border-right:0;background:var(--panel);color:var(--ac);font-weight:700;font-size:.82rem;min-width:44px;min-height:44px;padding:8px 10px;border-radius:12px 0 0 12px;cursor:pointer;box-shadow:0 8px 24px -10px #000}
+.lgm{display:none;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;padding:6px;box-shadow:0 12px 30px -12px #000}.lgb.on .lgm{display:flex}
+.lgm button{border:0;background:none;color:var(--text);text-align:start;padding:8px 12px;border-radius:8px;font-size:.84rem;cursor:pointer;white-space:nowrap}.lgm button:hover,.lgm button[aria-current=true]{background:var(--acs);color:var(--ac)}
+html:not([lang=ar]) body{font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI','Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif}
+@media print{.lgb{display:none!important}}
+</style>
+<script>
+(function(run){document.readyState==="loading"?addEventListener("DOMContentLoaded",run):run()})(function(){
+"use strict";
+const RAW=`الاسترجاع النشط: أغلق ملاحظاتك واكتب ما تتذكره — أقوى من إعادة القراءة.|Active recall: close your notes and write what you remember — stronger than re-reading.|Aktif hatırlama: notlarını kapat ve hatırladığını yaz — tekrar okumaktan daha etkili.|アクティブリコール：ノートを閉じて覚えていることを書き出そう — 読み返すより効果的。
+التكرار المتباعد: راجع بعد يوم، ثم 3 أيام، ثم أسبوع.|Spaced repetition: review after a day, then 3 days, then a week.|Aralıklı tekrar: bir gün sonra, sonra 3 gün, sonra bir hafta sonra tekrar et.|間隔反復：1日後、3日後、1週間後に復習。
+جلسات 25–50 دقيقة تتخللها راحة قصيرة تحفظ تركيزك.|25–50 minute sessions with short breaks keep you focused.|Kısa molalı 25–50 dakikalık seanslar odağını korur.|25〜50分のセッションと短い休憩で集中を保とう。
+ابدأ بأصعب مادة وأنت في ذروة تركيزك.|Start with the hardest course while your focus peaks.|En zor dersle, odağın zirvedeyken başla.|集中力のピークに一番難しい科目から始めよう。
+بدّل بين المواد وأنماط الأسئلة بدل حشو مادة واحدة لساعات.|Interleave courses and question types instead of cramming one course for hours.|Tek dersi saatlerce ezberlemek yerine dersler ve soru tipleri arasında geçiş yap.|1科目を何時間も詰め込むより、科目や問題形式を交互に。
+النوم الكافي قبل الامتحان يفيدك أكثر من سهرة إضافية.|Enough sleep before an exam helps more than an extra late night.|Sınavdan önce yeterli uyku, fazladan bir geceden daha faydalıdır.|試験前は夜更かしより十分な睡眠が効果的。
+طاهر شلّح — لوحة الفصل الدراسي|Taher Shallah — Semester Board|Taher Shallah — Dönem Panosu|ターヘル・シャッラ — 学期ボード
+طاهر شلّح|Taher Shallah|Taher Shallah|ターヘル・シャッラ
+ط|T|T|タ
+التجارة والتمويل الدولي|International Trade & Finance|Uluslararası Ticaret ve Finans|国際貿易・金融
+السنة الأخيرة|Final year|Son sınıf|最終学年
+خريف 2026/2027|Fall 2026/2027|Güz 2026/2027|2026/2027 秋学期
+الوضع|Theme|Tema|テーマ
+تلقائي|Auto|Otomatik|自動
+داكن|Dark|Koyu|ダーク
+فاتح|Light|Açık|ライト
+طيّ / فتح الكل|Collapse / expand all|Tümünü daralt / aç|すべて折りたたむ／開く
+طباعة|Print|Yazdır|印刷
+تصدير التقويم (ICS)|Export calendar (ICS)|Takvimi dışa aktar (ICS)|カレンダー書き出し (ICS)
+تصدير التقويم|Export calendar|Takvimi dışa aktar|カレンダー書き出し
+نظرة عامة|Overview|Genel bakış|概要
+الشخصية|Character|Karakter|キャラクター
+الجدول|Schedule|Program|時間割
+الأسبوع|Week|Hafta|週
+الغياب|Absences|Devamsızlık|欠席
+الدرجات|Grades|Notlar|成績
+المهام (Quests)|Quests|Görevler|クエスト
+المهام|Tasks|Görevler|タスク
+الدراسة|Study|Çalışma|学習
+المحاضرة الإلزامية القادمة|Next mandatory lecture|Sıradaki zorunlu ders|次の必修講義
+تقدّم الفصل|Semester progress|Dönem ilerlemesi|学期の進捗
+حالة الجدول|Schedule status|Program durumu|時間割の状況
+التقويم الأكاديمي|Academic calendar|Akademik takvim|学年暦
+الجدول الأسبوعي|Weekly schedule|Haftalık program|週間時間割
+بحث عن مادة أو مدرّس أو قاعة…|Search course, lecturer or room…|Ders, hoca veya derslik ara…|科目・教員・教室を検索…
+بحث|Search|Ara|検索
+كل الأيام|All days|Tüm günler|全曜日
+الإثنين|Monday|Pazartesi|月曜日
+الثلاثاء|Tuesday|Salı|火曜日
+الأربعاء|Wednesday|Çarşamba|水曜日
+الخميس|Thursday|Perşembe|木曜日
+الكل|All|Tümü|すべて
+إلزامي فقط|Mandatory only|Sadece zorunlu|必修のみ
+معفى فقط|Exempt only|Sadece muaf|免除のみ
+اضغط على شارة «إلزامي / معفى» لتغيير الحالة، وسيُعاد حساب التعارضات والساعات فوراً.|Tap the “Mandatory / Exempt” badge to change status; conflicts and hours recalculate instantly.|Durumu değiştirmek için “Zorunlu / Muaf” etiketine dokunun; çakışmalar ve saatler anında yeniden hesaplanır.|「必修／免除」バッジをタップすると状態が切り替わり、重複と時間がすぐ再計算されます。
+سجل الغياب|Attendance log|Devamsızlık kaydı|欠席記録
+الحدود من السيلابس: ISL 341 = 5 (حضور 60%)، IEF 411 = 3 (حضور 70%)، ISL 201 = 4 (12 ساعة)، والباقي 4 تقديراً.|Limits from syllabi: ISL 341 = 5 (60% attendance), IEF 411 = 3 (70% attendance), ISL 201 = 4 (12 hours); others 4 (estimate).|Sınırlar müfredattan: ISL 341 = 5 (%60 devam), IEF 411 = 3 (%70 devam), ISL 201 = 4 (12 saat); diğerleri 4 (tahmini).|上限はシラバスより：ISL 341 = 5（出席60%）、IEF 411 = 3（出席70%）、ISL 201 = 4（12時間）、その他は4（推定）。
+حاسبة المعدل|Grade calculator|Not hesaplayıcı|成績計算機
+المعدل المستهدف|Target average|Hedef ortalama|目標平均
+الحالي|Current|Mevcut|現在
+تقدير 4.0|4.0 grade|4.0 notu|4.0評価
+إعادة ضبط|Reset|Sıfırla|リセット
+التقدير تقريبي (سلم AA–FF شائع)، ويعامل المواد بأوزان متساوية. المعدل الحالي = ما تحقق ÷ ما تم تقييمه فقط.|Approximate grade (common AA–FF scale); courses weighted equally. Current average = earned ÷ assessed only.|Not yaklaşıktır (yaygın AA–FF ölçeği); dersler eşit ağırlıklı. Mevcut ortalama = alınan ÷ yalnızca değerlendirilen.|評価は概算（一般的なAA–FF基準）で、科目は均等に扱います。現在平均＝獲得点 ÷ 評価済みのみ。
+مهام وتسليمات|Tasks & deadlines|Görevler ve teslimler|タスクと提出物
+مهمة جديدة…|New task…|Yeni görev…|新しいタスク…
+مهمة|Task|Görev|タスク
+الموعد|Due date|Tarih|期限
+أضف|Add|Ekle|追加
+لوحة خاصة بطاهر شلّح — تُحفظ بياناتك في متصفحك فقط|Taher Shallah’s private board — your data is stored only in your browser|Taher Shallah’ın özel panosu — verileriniz yalnızca tarayıcınızda saklanır|ターヘル・シャッラ専用ボード — データはこのブラウザにのみ保存されます
+الجزيرة العائمة|Floating island|Yüzen ada|フローティングアイランド
++ غياب|+ Absence|+ Devamsızlık|＋欠席
+منع المتصفح الحفظ المباشر. انسخ النص والصقه في ملاحظة ثم احفظه بامتداد .ics|The browser blocked direct saving. Copy the text, paste it into a note and save it with a .ics extension.|Tarayıcı doğrudan kaydetmeyi engelledi. Metni kopyalayıp bir nota yapıştırın ve .ics uzantısıyla kaydedin.|ブラウザが直接保存をブロックしました。テキストをコピーしてメモに貼り、.ics 拡張子で保存してください。
+نسخ النص|Copy text|Metni kopyala|テキストをコピー
+إغلاق|Close|Kapat|閉じる
+جارية الآن|In progress|Şu an sürüyor|進行中
+انتهت المحاضرات الإلزامية لهذا الفصل|No more mandatory lectures this semester|Bu dönem zorunlu ders kalmadı|今学期の必修講義は終了しました
+د.|Dr.|Dr.|Dr.
+يبدأ الفصل بعد|Semester starts in|Dönem başlıyor:|学期開始まで
+انتهى الفصل|Semester ended|Dönem bitti|学期終了
+من المحاضرات مضت|of lectures done|ders tamamlandı|の講義が終了
+التالي|Next|Sıradaki|次
+مواد مسجّلة|Registered courses|Kayıtlı ders|登録科目
+أيام إلزامية / كل الأيام|Mandatory days / all days|Zorunlu gün / tüm günler|必修日／全日
+ساعة إلزامية أسبوعياً|Mandatory hours / week|Haftalık zorunlu saat|週あたり必修時間
+تعارض حقيقي!|real conflict!|gerçek çakışma!|実際の重複！
+تعارض حقيقي|Real conflict|Gerçek çakışma|実際の重複
+يوجد|There is|Var:|あり：
+مادتان إلزاميتان في نفس الوقت — راجع المرشد الأكاديمي.|Two mandatory courses at the same time — see your academic advisor.|Aynı saatte iki zorunlu ders — akademik danışmanınıza başvurun.|必修科目が同時刻に2つあります — アドバイザーに相談してください。
+لا يوجد تعارض فعلي حالياً|No real conflict right now|Şu an gerçek çakışma yok|現在、実際の重複はありません
+تداخل زمني، والمادة المتداخلة معفاة من الحضور في كل حالة.|time overlap(s); the overlapping course is attendance-exempt in each case.|zaman çakışması; her durumda çakışan ders devamdan muaf.|件の時間重複 — いずれも重複科目は出席免除です。
+لا توجد تداخلات زمنية.|No time overlaps.|Zaman çakışması yok.|時間の重複はありません。
+تعليق المحاضرات|Lectures suspended|Dersler askıda|講義休止
+لا محاضرات في 31 أكتوبر – 7 نوفمبر، ومحذوفة من ملف التقويم.|No lectures 31 Oct – 7 Nov; they are excluded from the calendar file.|31 Ekim – 7 Kasım arası ders yok; takvim dosyasından çıkarıldı.|10/31～11/7は講義なし。カレンダーファイルからも除外。
+تذكير|Reminder|Hatırlatma|リマインダー
+إذا رُفع الإعفاء عن مادة متداخلة فبدّل شارتها هنا لترى الأثر فوراً.|If an overlapping course loses its exemption, toggle its badge here to see the impact instantly.|Çakışan bir dersin muafiyeti kalkarsa, etkisini görmek için etiketini burada değiştirin.|重複科目の免除が外れたら、ここでバッジを切り替えると影響がすぐ分かります。
+بدء التسجيل وموافقات المرشد|Registration & advisor approvals|Kayıt ve danışman onayları|履修登録・アドバイザー承認
+بدء الفصل / الإضافة والحذف|Semester start / add-drop|Dönem başı / ekle-bırak|学期開始／履修変更
+عطلة يوم الجمهورية|Republic Day holiday|Cumhuriyet Bayramı tatili|共和国記念日の休日
+الامتحانات النصفية — لا محاضرات|Midterm exams — no lectures|Ara sınavlar — ders yok|中間試験 — 講義なし
+الامتحانات النصفية|Midterm exams|Ara sınavlar|中間試験
+آخر موعد للانسحاب من مادة|Course withdrawal deadline|Dersten çekilme son günü|履修取消の締切
+آخر موعد للانسحاب|Withdrawal deadline|Çekilme son günü|履修取消締切
+نهاية المحاضرات|End of lectures|Derslerin sonu|講義終了
+آخر يوم محاضرات|Last day of lectures|Son ders günü|最終講義日
+الامتحانات النهائية|Final exams|Final sınavları|期末試験
+عطلة رأس السنة|New Year holiday|Yılbaşı tatili|元日休み
+إعلان النتائج النهائية|Final results announced|Final sonuçları ilanı|最終成績発表
+إعلان النتائج|Results announced|Sonuç ilanı|成績発表
+أكتوبر (من 13:00) – 29 أكتوبر|Oct (from 13:00) – 29 Oct|Ekim (13:00’ten) – 29 Ekim|10月（13:00から）～10月29日
+أكتوبر – 7 نوفمبر|Oct – 7 Nov|Ekim – 7 Kasım|10月～11月7日
+يناير 2027|Jan 2027|Ocak 2027|2027年1月
+سبتمبر|Sep|Eylül|9月
+أكتوبر|Oct|Ekim|10月
+نوفمبر|Nov|Kasım|11月
+ديسمبر|Dec|Aralık|12月
+يناير|Jan|Ocak|1月
+معفى من الحضور|Attendance exempt|Devamdan muaf|出席免除
+إلزامي|Mandatory|Zorunlu|必修
+معفى|Exempt|Muaf|免除
+معفاة|exempt|muaf|免除
+الحالة|Status|Durum|状態
+تبديل الحالة|Toggle status|Durumu değiştir|状態を切替
+تداخل|Overlap|Çakışma|重複
+بين|between|arası:|間：
+لا أثر لأن إحداهما معفاة.|no impact since one is exempt.|biri muaf olduğu için etkisi yok.|一方が免除のため影響なし。
+لا نتائج مطابقة. غيّر البحث أو المرشحات.|No matching results. Change the search or filters.|Eşleşen sonuç yok. Aramayı veya filtreleri değiştirin.|一致する結果がありません。検索条件を変更してください。
+لا نتائج|No results|Sonuç yok|結果なし
+أنقص|Decrease|Azalt|減らす
+زد غياب|Add absence|Devamsızlık ekle|欠席を追加
+تقييم جديد|New item|Yeni kalem|新しい項目
++ تقييم|+ Item|+ Kalem|＋項目
+التقييم|Assessment|Değerlendirme|評価項目
+النسبة %|Weight %|Ağırlık %|配分 %
+النسبة|Weight|Ağırlık|配分
+الدرجة المتوقعة|Expected score|Beklenen not|予想点
+الدرجة|Score|Not|点数
+اسم|Name|Ad|名前
+حذف|Delete|Sil|削除
+مجموع النسب|Total weight|Toplam ağırlık|配分合計
+المتحقق|Earned|Kazanılan|獲得点
+نسبة النجاح فيما قُيّم|Score on assessed items|Değerlendirilenlerde başarı|評価済みの得点率
+المطلوب في النهائي للهدف|Needed on final for target|Hedef için finalde gereken|目標に必要な期末点
+مضمون ✓|Secured ✓|Garanti ✓|達成確実 ✓
+غير ممكن (|Impossible (|İmkânsız (|不可能 (
+مسح كل الدرجات والنسب المخصّصة؟|Clear all custom grades and weights?|Tüm özel notlar ve ağırlıklar silinsin mi?|カスタムの点数と配分をすべて消去しますか？
+لا مهام بعد. أضف أول تسليم أو اختبار قصير.|No tasks yet. Add your first deadline or quiz.|Henüz görev yok. İlk teslimini veya kısa sınavını ekle.|タスクはまだありません。最初の提出物や小テストを追加しましょう。
+بلا موعد|No date|Tarihsiz|期限なし
+متأخرة|overdue|gecikmiş|期限切れ
+تم|Done|Tamam|完了
+اكتب نص المهمة أولاً|Type the task first|Önce görevi yazın|先にタスクを入力してください
+تمت المشاركة|Shared|Paylaşıldı|共有しました
+تم تنزيل الملف|File downloaded|Dosya indirildi|ファイルをダウンロードしました
+تم النسخ|Copied|Kopyalandı|コピーしました
+حدّد النص وانسخه يدوياً|Select the text and copy it manually|Metni seçip elle kopyalayın|テキストを選択して手動でコピーしてください
+انسخ النص يدوياً|Copy the text manually|Metni elle kopyalayın|テキストを手動でコピーしてください
+متبقّي|left|kalan|残り
+لا محاضرات قادمة|No upcoming lectures|Yaklaşan ders yok|今後の講義なし
+سُجّل غياب في|Absence logged in|Devamsızlık kaydedildi:|欠席を記録：
+الأسبوع بنظرة واحدة|The week at a glance|Haftaya genel bakış|今週の一覧
+الكتل المتقطعة = معفاة · الإطار الأحمر = تعارض حقيقي · الخط الأحمر = الآن.|Dashed blocks = exempt · red outline = real conflict · red line = now.|Kesikli bloklar = muaf · kırmızı çerçeve = gerçek çakışma · kırmızı çizgi = şimdi.|点線＝免除 · 赤枠＝実際の重複 · 赤線＝現在。
+رتبتك في رحلة التخرج|Your rank on the road to graduation|Mezuniyet yolundaki rütben|卒業への道でのランク
+نقطة خبرة|XP|XP|XP
+للرتبة التالية|to next rank|sonraki rütbeye|次のランクまで
+الرتبة القصوى!|Max rank!|En yüksek rütbe!|最高ランク！
+تُكسب من جلسات التركيز والمهام وتقدّم الأسابيع، وتُخصم بالغياب.|Earned from focus sessions, tasks and weekly progress; lost through absences.|Odak seansları, görevler ve haftalık ilerlemeyle kazanılır; devamsızlıkla kaybedilir.|集中セッション・タスク・週の進捗で獲得、欠席で減少します。
+مبتدئ الأكاديمية|Academy Novice|Akademi Çömezi|アカデミーの新人
+فارس الجدول|Schedule Knight|Program Şövalyesi|時間割の騎士
+ساحر المعدلات|GPA Wizard|Ortalama Büyücüsü|GPAの魔術師
+صائد التحديات|Challenge Hunter|Meydan Okuma Avcısı|チャレンジハンター
+حكيم الجامعة|University Sage|Üniversite Bilgesi|大学の賢者
+أسطورة التخرج|Graduation Legend|Mezuniyet Efsanesi|卒業の伝説
+🎉 مهمة منجزة! +10 خبرة|🎉 Task done! +10 XP|🎉 Görev tamam! +10 XP|🎉 タスク完了！ +10 XP
+ابدأ|Start|Başlat|開始
+إيقاف مؤقت|Pause|Duraklat|一時停止
+تركيز 25|Focus 25|Odak 25|集中 25
+استراحة 5|Break 5|Mola 5|休憩 5
+تركيز|Focus|Odak|集中
+استراحة|Break|Mola|休憩
+جلسات اليوم|Sessions today|Bugünkü seanslar|本日のセッション
+🎉 انتهت الجلسة|🎉 Session complete|🎉 Seans bitti|🎉 セッション終了
+اكتب أمراً أو اسم مادة…|Type a command or course name…|Bir komut veya ders adı yazın…|コマンドまたは科目名を入力…
+الأوامر|Commands|Komutlar|コマンド
+أوامر|Commands|Komutlar|コマンド
+وضع التركيز|Focus mode|Odak modu|集中モード
+تبديل الوضع|Toggle theme|Temayı değiştir|テーマ切替
+سجّل غياباً في المحاضرة القادمة|Log an absence for the next lecture|Sıradaki derse devamsızlık ekle|次の講義に欠席を記録
+لون التمييز|Accent colour|Vurgu rengi|アクセントカラー
+ذهبي|Gold|Altın|ゴールド
+فيروزي|Teal|Turkuaz|ティール
+بنفسجي|Violet|Mor|バイオレット
+وردي|Rose|Pembe|ローズ
+نسخ احتياطي|Backup|Yedekle|バックアップ
+استعادة|Restore|Geri yükle|復元
+تنبيهات|Alerts|Bildirimler|通知
+مفعّلة|On|Açık|オン
+تم حفظ النسخة الاحتياطية|Backup saved|Yedek kaydedildi|バックアップを保存しました
+تعذّر إنشاء النسخة|Couldn’t create backup|Yedek oluşturulamadı|バックアップを作成できません
+سيُستبدل كل ما في اللوحة بمحتوى النسخة. متابعة؟|Everything on the board will be replaced by the backup. Continue?|Panodaki her şey yedekle değiştirilecek. Devam edilsin mi?|ボードの内容はすべてバックアップで置き換えられます。続けますか？
+ملف غير صالح|Invalid file|Geçersiz dosya|無効なファイル
+متصفحك لا يدعم التنبيهات|Your browser doesn’t support notifications|Tarayıcınız bildirimleri desteklemiyor|このブラウザは通知に対応していません
+أُوقفت التنبيهات|Alerts turned off|Bildirimler kapatıldı|通知をオフにしました
+سيصلك تنبيه قبل كل محاضرة بـ 15 دقيقة (والصفحة مفتوحة)|You’ll get an alert 15 min before each lecture (while the page is open)|Her dersten 15 dk önce bildirim alacaksınız (sayfa açıkken)|各講義の15分前に通知します（ページを開いている間）
+لم يُمنح الإذن|Permission denied|İzin verilmedi|許可されませんでした
+محاضرة بعد|Lecture in|Ders başlıyor:|講義まで
+المستشار الأكاديمي|Academic advisor|Akademik danışman|学業アドバイザー
+قواعد تحلّل بياناتك لحظياً|rules analysing your data live|verilerinizi anlık analiz eden kurallar|データをリアルタイムで分析するルール
+محاضرة خلال 24 ساعة|Lecture within 24 hours|24 saat içinde ders|24時間以内に講義
+تجاوزت حد الغياب|Absence limit exceeded|Devamsızlık sınırı aşıldı|欠席上限超過
+على حافة الحرمان|On the edge of failing attendance|Devamsızlıktan kalma sınırında|出席不足の瀬戸際
+تبقّى لك|only|yalnızca|残り
+غياب فقط|absence(s) left|devamsızlık hakkı kaldı|回の欠席のみ
+مهمة متأخرة|Overdue task|Gecikmiş görev|期限切れタスク
+موعد قريب|Deadline soon|Yaklaşan teslim|締切間近
+نسب غير مكتملة|Incomplete weights|Eksik ağırlıklar|配分が未完成
+المجموع|total|toplam|合計
+الهدف بعيد|Target out of reach|Hedef uzak|目標は遠い
+نهائي حاسم|Decisive final|Belirleyici final|勝負の期末
+تحتاج|You need|Gereken:|必要：
+في النهائي لبلوغ|on the final to reach|finalde, hedef:|期末で、目標：
+موعد الانسحاب يقترب|Withdrawal deadline approaching|Çekilme tarihi yaklaşıyor|履修取消の締切が近い
+كل شيء مستقر|All stable|Her şey yolunda|すべて安定
+لا تنبيهات الآن.|No alerts right now.|Şu an uyarı yok.|現在アラートはありません。
+محاكي المعدل «ماذا لو؟»|“What if?” GPA simulator|“Ya olursa?” not simülatörü|「もしも」GPAシミュレーター
+لو حصلت في كل ما لم يُقيَّم بعد على|If I score on everything not yet graded|Henüz notlanmayan her şeyden alırsam|未評価の項目すべてで取る点数
+فوق هدفك (|above your target (|hedefin üstünde (|目標以上 (
+دون هدفك (|below your target (|hedefin altında (|目標未満 (
+بـ|by|fark:|差：
+نقطة|pts|puan|ポイント
+تقدير تقريبي بأوزان متساوية.|approximate, equal weights.|yaklaşık, eşit ağırlık.|概算・均等配分。
+خطة اليوم|Today’s plan|Bugünün planı|今日の予定
+لا محاضرات اليوم — وقت مثالي لجلسة مذاكرة عميقة.|No lectures today — perfect time for a deep study session.|Bugün ders yok — derin bir çalışma için ideal zaman.|今日は講義なし — じっくり勉強するのに最適です。
+لا تسليمات اليوم|No deliverables today|Bugün teslim yok|今日の提出物なし
+دراسة اليوم|Study today|Bugünkü çalışma|今日の学習
+أولويتك للدراسة اليوم|Your study priority today|Bugünkü çalışma önceliğin|今日の学習優先科目
+س يومياً حتى امتحانها.|h/day until its exam.|sa/gün, sınavına kadar.|時間／日（試験まで）。
+س يومياً|h/day|sa/gün|時間／日
+جاهزية الامتحانات|Exam readiness|Sınav hazırlığı|試験準備度
+حدّد موعد امتحان كل مادة وساعات المذاكرة المستهدفة، وسّجل ما تدرسه ليحسب لك اللوحة الإيقاع اليومي المطلوب. جلسات «التركيز» تُسجَّل هنا تلقائياً على المادة المختارة.|Set each course’s exam date and target study hours, then log what you study so the board computes the daily pace you need. Focus sessions are logged here automatically to the selected course.|Her dersin sınav tarihini ve hedef çalışma saatini girin, çalıştıklarınızı kaydedin; pano gereken günlük tempoyu hesaplasın. Odak seansları seçili derse otomatik kaydedilir.|各科目の試験日と目標学習時間を設定し、学習を記録すると必要な1日のペースを計算します。集中セッションは選択した科目に自動で記録されます。
+موعد الامتحان|Exam date|Sınav tarihi|試験日
+ساعات مستهدفة|Target hours|Hedef saat|目標時間
+حدّد موعد الامتحان لأحسب إيقاعك|Set the exam date to compute your pace|Temponu hesaplamak için sınav tarihini gir|ペース計算のため試験日を設定
+مضى الموعد|Date passed|Tarih geçti|日付経過
+الامتحان اليوم|Exam today|Sınav bugün|今日が試験
+بلغت هدفك ✓|Target reached ✓|Hedefe ulaştın ✓|目標達成 ✓
+دراستك آخر 7 أيام|Your study, last 7 days|Son 7 günlük çalışman|直近7日の学習
+هدفك اليومي بالدقائق|Daily goal (minutes)|Günlük hedef (dakika)|1日の目標（分）
+مراجعة الأسبوع|Weekly review|Haftalık değerlendirme|週の振り返り
+ما الذي أنجزته هذا الأسبوع؟|What did I accomplish this week?|Bu hafta neler başardım?|今週は何を達成した？
+ما الذي عرقلني؟|What held me back?|Beni ne engelledi?|何が妨げになった？
+خطتي للأسبوع القادم|My plan for next week|Gelecek hafta planım|来週の計画
+دراسة عامة|General study|Genel çalışma|一般学習
+سُجّلت 25 دقيقة دراسة ✓|25 min of study logged ✓|25 dk çalışma kaydedildi ✓|25分の学習を記録 ✓
+شاشة الحالة|Status screen|Durum ekranı|ステータス画面
+الصحة (الحضور)|Health (attendance)|Sağlık (devam)|HP（出席）
+الطاقة (دراسة اليوم)|Energy (today’s study)|Enerji (bugünkü çalışma)|MP（今日の学習）
+الخبرة|Experience|Deneyim|経験値
+سلسلة الدراسة|Study streak|Çalışma serisi|学習ストリーク
+ساعة دراسة|study hours|çalışma saati|時間の学習
+السمات|Attributes|Özellikler|ステータス
+الذكاء|Intellect|Zekâ|知力
+التحمّل|Endurance|Dayanıklılık|持久力
+التركيز|Focus|Odak|集中力
+التنظيم|Organisation|Düzen|整理力
+الاستعداد|Readiness|Hazırlık|準備度
+المثابرة|Persistence|Azim|粘り強さ
+عالِم الأرقام|Numbers Scholar|Sayı Bilgini|数字の学者
+حارس الحضور|Attendance Guardian|Devam Muhafızı|出席の守護者
+ناسك التركيز|Focus Monk|Odak Keşişi|集中の修行僧
+استراتيجي المهام|Task Strategist|Görev Stratejisti|タスク戦略家
+محارب الامتحانات|Exam Warrior|Sınav Savaşçısı|試験の戦士
+العنيد الذي لا يُهزم|The Unbeatable Stubborn|Yenilmez İnatçı|不屈の頑固者
+ادرس|Study|Çalış:|学習：
+دقيقة اليوم|min today|dk bugün|分（今日）
+أنهِ جلسة تركيز اليوم|Finish a focus session today|Bugün bir odak seansı bitir|今日、集中セッションを1回終える
+أنهِ جلسة تركيز|Finish a focus session|Bir odak seansı bitir|集中セッションを1回終える
+خبرة|XP|XP|XP
+الأوسمة|Badges|Rozetler|バッジ
+شرارة|Spark|Kıvılcım|スパーク
+أيام دراسة متتالية|study days in a row|gün üst üste çalışma|日連続で学習
+أول جلسة|First session|İlk seans|初セッション
+عشر جلسات|Ten sessions|On seans|10セッション
+جلسات تركيز|focus sessions|odak seansı|回の集中セッション
+المنجِز|Achiever|Başarıcı|達成者
+مهام مكتملة|tasks completed|görev tamamlandı|件のタスク完了
+صفر غياب|Zero absences|Sıfır devamsızlık|欠席ゼロ
+بلا غياب|No absences|Devamsızlık yok|欠席なし
+بطل الساعات|Hours Champion|Saat Şampiyonu|時間チャンピオン
+على الهدف|On target|Hedefte|目標達成
+معدلك ≥ هدفك|Your average ≥ target|Ortalaman ≥ hedef|平均 ≥ 目標
+ودجت آيفون|iPhone widget|iPhone widget’ı|iPhoneウィジェット
+نُسخ سكربت الودجت — الصقه في تطبيق Scriptable|Widget script copied — paste it into Scriptable|Widget betiği kopyalandı — Scriptable’a yapıştırın|ウィジェットのスクリプトをコピーしました — Scriptable に貼り付けてください
+المزيد|More|Daha fazla|その他
+نصفي|Midterm|Ara sınav|中間
+نهائي|Final|Final|期末
+مشروع: التقرير|Project: report|Proje: rapor|プロジェクト：レポート
+مشروع: العرض|Project: presentation|Proje: sunum|プロジェクト：発表
+مشروع|Project|Proje|プロジェクト
+تقييم الزملاء|Peer evaluation|Akran değerlendirmesi|相互評価
+مشاركة وحضور|Participation & attendance|Katılım ve devam|参加・出席
+مشاركة|Participation|Katılım|参加
+كويزات|Quizzes|Quizler|小テスト
+كويز|Quiz|Quiz|小テスト
+واجبات|Homework|Ödevler|課題
+عرض فصل الكتاب|Book chapter presentation|Kitap bölümü sunumu|書籍章の発表
+عرض الحالة (Apple)|Case presentation (Apple)|Vaka sunumu (Apple)|ケース発表（Apple）
+تقييم التدريب|Internship evaluation|Staj değerlendirmesi|インターン評価
+مشروع فصلي|Term project|Dönem projesi|期末プロジェクト
+عرض كتاب|Book review|Kitap sunumu|書評発表
+عرض المجموعة 10 يوم 14.12 · التقرير قبل الامتحان النهائي بأسبوع|Group 10 presents on 14.12 · report due one week before the final exam|10. grup sunumu 14.12 · rapor finalden bir hafta önce|グループ10の発表は12/14 · レポートは期末試験の1週間前
+الواجبات بخط اليد وتُسلَّم أول المحاضرة التالية، والتأخير = صفر · أكثر من 12 ساعة غياب = حرمان (DZ)|Homework is handwritten and due at the start of the next lecture; late = zero · more than 12 hours absent = barred (DZ)|Ödevler el yazısı, sonraki dersin başında teslim; geç = sıfır · 12 saatten fazla devamsızlık = DZ|課題は手書きで次回講義の冒頭に提出、遅れは0点 · 欠席12時間超で受験資格なし（DZ）
+مراجعة Blooket للنهائي 14.12 · ممنوع AI بالامتحانات|Blooket final review 14.12 · no AI in exams|Final için Blooket tekrarı 14.12 · sınavlarda AI yasak|期末向けBlooket復習 12/14 · 試験でのAI使用禁止
+السيلابس لا يذكر النسب — الأوزان تقديرية|Syllabus gives no weights — these are estimates|Müfredatta ağırlık yok — tahminidir|シラバスに配分記載なし — 推定値
+Policy Memo يُسلَّم 15.12 · عرض المشروع الأسبوع 14 · عرض فصل الكتاب (ص 140–154) قُدّم 25.11|Policy Memo due 15.12 · project presentation in week 14 · book chapter talk (pp. 140–154) given 25.11|Policy Memo teslimi 15.12 · proje sunumu 14. hafta · kitap bölümü sunumu (s. 140–154) 25.11’de yapıldı|Policy Memo 提出 12/15 · プロジェクト発表は第14週 · 書籍章発表（p.140–154）は11/25に実施済み
+الكويز والنصفي تمّا · النهائي في يناير (لم يُحدَّد)|Quiz and midterm done · final in January (date TBA)|Quiz ve ara sınav bitti · final Ocak’ta (tarih belli değil)|小テストと中間は終了 · 期末は1月（日程未定）
+حضور ≥ 60% · عرض Apple قُدّم 25.11|Attendance ≥ 60% · Apple presentation given 25.11|Devam ≥ %60 · Apple sunumu 25.11’de yapıldı|出席 ≥ 60% · Apple発表は11/25に実施済み
+حضور ≥ 70% · التأخير يخصم 10% ثم 5% يومياً · عروض الطلاب الأسبوع 13–14|Attendance ≥ 70% · late work −10% then −5% per day · student presentations weeks 13–14|Devam ≥ %70 · gecikme önce %10 sonra günlük %5 düşer · öğrenci sunumları 13–14. hafta|出席 ≥ 70% · 遅延は初日−10%、以降1日−5% · 学生発表は第13–14週
+لا امتحانات · 10 أيام تدريب على الأقل · 4 واجبات + استمارتا القبول والتقييم|No exams · at least 10 internship days · 4 assignments + acceptance and evaluation forms|Sınav yok · en az 10 gün staj · 4 ödev + kabul ve değerlendirme formları|試験なし · インターン最低10日 · 課題4件＋受入・評価フォーム
+عرض مشروع سلاسل إمداد الرعاية الصحية (المجموعة 10، 15 د + أسئلة)|Healthcare supply chain project presentation (group 10, 15 min + Q&A)|Sağlık tedarik zinciri proje sunumu (10. grup, 15 dk + soru-cevap)|医療サプライチェーンのプロジェクト発表（グループ10、15分＋質疑）
+تسليم تقرير المشروع 10–12 صفحة (قبل النهائي بأسبوع)|Submit 10–12 page project report (one week before final)|10–12 sayfalık proje raporu teslimi (finalden bir hafta önce)|10–12ページのプロジェクトレポート提出（期末の1週間前）
+تسليم Policy Memo (10–12 صفحة)|Submit Policy Memo (10–12 pages)|Policy Memo teslimi (10–12 sayfa)|Policy Memo 提出（10–12ページ）
+عرض مشروع الفصل (10–12 د)|Term project presentation (10–12 min)|Dönem projesi sunumu (10–12 dk)|期末プロジェクト発表（10–12分）
+شرعي للسوق التركي (5 د) — تأكد من الموعد|Shariah-compliant, Turkish market (5 min) — confirm the date|İslami finansa uygun, Türkiye pazarı (5 dk) — tarihi teyit et|シャリア適合・トルコ市場向け（5分）— 日程を確認
+ملف التدريب: تقارير أسبوعية + تقرير الشركة + الأسئلة + نقد كتاب + استمارة تقييم الشركة|Internship file: weekly reports + company report + questions + book critique + company evaluation form|Staj dosyası: haftalık raporlar + şirket raporu + sorular + kitap eleştirisi + şirket değerlendirme formu|インターンファイル：週報＋企業レポート＋質問回答＋書評＋企業評価フォーム
+الآن|now|şimdi|現在
+اليوم|today|bugün|今日
+غداً|tomorrow|yarın|明日
+بعد|in|kalan:|あと
+يوم|d|g|日
+س|h|sa|時間
+د|m|dk|分
+ساعة|h|sa|時間
+دقيقة|min|dk|分
+من|of|/|/
+و|& |ve |と
+،|,|,|、`;
+const L=["ar","en","tr","ja"],LB={ar:"العربية",en:"English",tr:"Türkçe",ja:"日本語"},SH={ar:"ع",en:"EN",tr:"TR",ja:"日"};
+const D=new Map();RAW.split("\n").forEach(l=>{const p=l.split("|");if(p.length===4)D.set(p[0],p.slice(1))});
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),AR="\\u0600-\\u06FF";
+const RE=new RegExp(`(?<![${AR}])(?:${[...D.keys()].sort((a,b)=>b.length-a.length).map(esc).join("|")})(?![${AR}])`,"g"),HAS=/[؀-ۿ]/;
+let lang="ar";try{lang=localStorage.getItem("taher-lang")||"ar"}catch(e){}if(!L.includes(lang))lang="ar";
+const tr=s=>{if(lang==="ar"||!s||!HAS.test(s))return s;const i=L.indexOf(lang)-1,o=s.replace(RE,m=>D.get(m)[i]);return HAS.test(o)?s:o};
+const OT=new WeakMap(),OUT=new WeakMap(),OA=new WeakMap(),OV=new WeakMap(),SKIP=/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/,ATTR=["placeholder","aria-label","title"];
+function txt(n){if(!n.parentNode||SKIP.test(n.parentNode.nodeName))return;if(OUT.get(n)!==n.data)OT.set(n,n.data);const o=OT.get(n),t=tr(o);OUT.set(n,t);if(n.data!==t)n.data=t}
+function el(e){if(/^(SCRIPT|STYLE)$/.test(e.nodeName))return;let m=OA.get(e);ATTR.forEach(a=>{if(!e.hasAttribute(a))return;m=m||{};const v=e.getAttribute(a);if(!m[a]||(m[a].o!==v&&m[a].t!==v))m[a]={o:v};const t=tr(m[a].o);m[a].t=t;if(v!==t)e.setAttribute(a,t)});if(m)OA.set(e,m);
+ if(e.matches&&e.matches('#cl input[data-i$=",0"]')){if(!OV.has(e))OV.set(e,e.value);const t=tr(OV.get(e));if(e.value!==t)e.value=t}}
+function walk(r){if(r.nodeType===3)return txt(r);if(r.nodeType!==1)return;el(r);const w=document.createTreeWalker(r,5);let n;while(n=w.nextNode())n.nodeType===3?txt(n):el(n)}
+document.addEventListener("input",e=>{OV.delete(e.target)},true);
+let busy=false;const mo=new MutationObserver(ms=>{if(busy)return;busy=true;ms.forEach(m=>{if(m.type==="characterData")txt(m.target);else if(m.type==="attributes")el(m.target);else m.addedNodes.forEach(walk)});busy=false});
+/* التواريخ والنوافذ */
+const LC={ar:"ar",en:"en-GB",tr:"tr",ja:"ja"},fix=f=>function(l,...a){return f.call(this,l==="ar"?LC[lang]:l,...a)};
+Date.prototype.toLocaleDateString=fix(Date.prototype.toLocaleDateString);Date.prototype.toLocaleTimeString=fix(Date.prototype.toLocaleTimeString);
+const C0=window.confirm.bind(window);window.confirm=m=>C0(tr(String(m)));
+/* الزر */
+const box=document.createElement("div");box.className="lgb";box.innerHTML='<button type="button" id="lgt" aria-haspopup="true" aria-expanded="false" aria-label="Language"></button><div class="lgm" role="menu">'+L.map(k=>`<button type="button" role="menuitem" data-lg="${k}" lang="${k}">${LB[k]}</button>`).join("")+"</div>";document.body.appendChild(box);
+const tg=box.querySelector("#lgt");
+function apply(k){lang=k;try{localStorage.setItem("taher-lang",k)}catch(e){}const h=document.documentElement;h.lang=k;h.dir=k==="ar"?"rtl":"ltr";tg.textContent="🌐 "+SH[k];box.querySelectorAll("[data-lg]").forEach(b=>b.setAttribute("aria-current",b.dataset.lg===k));
+ busy=true;walk(document.body);const t=document.querySelector("title");if(t)walk(t);busy=false}
+tg.addEventListener("click",e=>{e.stopPropagation();const o=box.classList.toggle("on");tg.setAttribute("aria-expanded",o)});
+box.querySelector(".lgm").addEventListener("click",e=>{const b=e.target.closest("[data-lg]");if(!b)return;box.classList.remove("on");apply(b.dataset.lg)});
+document.addEventListener("click",e=>{if(!box.contains(e.target))box.classList.remove("on")});
+mo.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
+apply(lang);
 });
 </script>
 
