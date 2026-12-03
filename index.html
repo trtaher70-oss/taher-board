@@ -559,9 +559,8 @@ const b=document.createElement("button");b.className="btn g";b.type="button";b.t
 
 <!-- 🌐 طبقة اللغات -->
 <style>
-.lgb{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.lgb>button{border:1px solid var(--line);border-right:0;background:var(--panel);color:var(--ac);font-weight:700;font-size:.82rem;min-width:44px;min-height:44px;padding:8px 10px;border-radius:12px 0 0 12px;cursor:pointer;box-shadow:0 8px 24px -10px #000}
-.lgm{display:none;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;padding:6px;box-shadow:0 12px 30px -12px #000}.lgb.on .lgm{display:flex}
+.lgb{position:relative}
+.lgm{position:absolute;inset-inline-start:0;top:calc(100% + 6px);z-index:60;display:none;flex-direction:column;gap:2px;min-width:150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px -14px #000}.lgb.on .lgm{display:flex}
 .lgm button{border:0;background:none;color:var(--text);text-align:start;padding:8px 12px;border-radius:8px;font-size:.84rem;cursor:pointer;white-space:nowrap}.lgm button:hover,.lgm button[aria-current=true]{background:var(--acs);color:var(--ac)}
 html:not([lang=ar]) body{font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI','Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif}
 @media print{.lgb{display:none!important}}
@@ -912,7 +911,7 @@ const LC={ar:"ar",en:"en-GB",tr:"tr",ja:"ja"},fix=f=>function(l,...a){return f.c
 Date.prototype.toLocaleDateString=fix(Date.prototype.toLocaleDateString);Date.prototype.toLocaleTimeString=fix(Date.prototype.toLocaleTimeString);
 const C0=window.confirm.bind(window);window.confirm=m=>C0(tr(String(m)));
 /* الزر */
-const box=document.createElement("div");box.className="lgb";box.innerHTML='<button type="button" id="lgt" aria-haspopup="true" aria-expanded="false" aria-label="Language"></button><div class="lgm" role="menu">'+L.map(k=>`<button type="button" role="menuitem" data-lg="${k}" lang="${k}">${LB[k]}</button>`).join("")+"</div>";document.body.appendChild(box);
+const box=document.createElement("div");box.className="lgb";box.innerHTML='<button type="button" class="btn g" id="lgt" aria-haspopup="true" aria-expanded="false" aria-label="Language"></button><div class="lgm" role="menu">'+L.map(k=>`<button type="button" role="menuitem" data-lg="${k}" lang="${k}">${LB[k]}</button>`).join("")+"</div>";(document.querySelector(".acts")||document.body).prepend(box);
 const tg=box.querySelector("#lgt");
 function apply(k){lang=k;try{localStorage.setItem("taher-lang",k)}catch(e){}const h=document.documentElement;h.lang=k;h.dir=k==="ar"?"rtl":"ltr";tg.textContent="🌐 "+SH[k];box.querySelectorAll("[data-lg]").forEach(b=>b.setAttribute("aria-current",b.dataset.lg===k));
  busy=true;walk(document.body);const t=document.querySelector("title");if(t)walk(t);busy=false}
